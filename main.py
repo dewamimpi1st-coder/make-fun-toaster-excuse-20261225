@@ -43,6 +43,10 @@ def main():
         raise ValueError(f"line is {len(line)} characters, gate is 160")
     if "\n" in line:
         raise ValueError("one line only")
+    # The brief bans quotation marks around the whole line and any
+    # explanation after it, so the excuse stands on its own.
+    if line.startswith(('"', "'")) and line.endswith(('"', "'")):
+        raise ValueError("no quotation marks around the whole line")
     path = destination()
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(line + "\n")
